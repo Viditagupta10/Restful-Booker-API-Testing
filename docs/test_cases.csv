@@ -1,0 +1,19 @@
+ID,Title,Steps,Expected result,Automation status,Script
+TC-API-01,Health check,GET /ping,201 (as documented by the API),Pass expected,test_health_auth.py::test_health_check
+TC-API-02,Create auth token,POST /auth with valid credentials,200 with a non-empty token,Pass expected,test_health_auth.py::test_token_created
+TC-API-03,No token for invalid credentials,POST /auth with invalid or missing credentials,Response has no token and gives a reason,Pass expected,test_health_auth.py::test_no_token_for_bad_credentials
+TC-API-04,Status code for invalid login,POST /auth with a wrong password,401 Unauthorized,Known defect (xfail),test_health_auth.py::test_bad_credentials_status
+TC-API-05,Create booking,POST /booking with a valid body,"200, numeric bookingid, response data equals request data",Pass expected,test_create_read.py::test_create_booking
+TC-API-06,Read booking by id,"Create a booking, GET /booking/{id}",200 and saved data matches,Pass expected,test_create_read.py::test_get_booking
+TC-API-07,Response field types,GET /booking/{id},All fields have the documented data types,Pass expected,test_create_read.py::test_response_schema
+TC-API-08,List bookings,"Create a booking, GET /booking",New id is in the list,Pass expected,test_create_read.py::test_list_contains_new_booking
+TC-API-09,Filter by name,GET /booking?firstname=&lastname=,Result includes the new booking,Pass expected,test_create_read.py::test_filter_by_name
+TC-API-10,Unknown booking id,GET /booking/{invalid id},404,Pass expected,test_create_read.py::test_unknown_booking
+TC-API-11,Full update (PUT),PUT /booking/{id} with new data and token,200 and a following GET returns the new data,Pass expected,test_update_delete.py::test_full_update
+TC-API-12,Partial update (PATCH),PATCH only firstname,"firstname changes, other fields stay the same",Pass expected,test_update_delete.py::test_partial_update
+TC-API-13,Authorization on write operations,"Call PUT, PATCH, DELETE without a valid token",403 and booking is unchanged,Pass expected,test_update_delete.py::test_write_needs_auth
+TC-API-14,Delete booking,"DELETE /booking/{id}, then GET the same id",Delete succeeds and GET returns 404,Pass expected,test_update_delete.py::test_delete_removes_booking
+TC-API-15,Status code for delete,DELETE /booking/{id},200 or 204,Known defect (xfail),test_update_delete.py::test_delete_status
+TC-API-16,Missing required field,POST /booking without one required field,400 Bad Request,Known defect (xfail),test_validation.py::test_missing_required_field
+TC-API-17,Negative price,POST /booking with totalprice = -100,400 Bad Request,Known defect (xfail),test_validation.py::test_negative_price
+TC-API-18,Invalid date range,POST /booking with checkout earlier than checkin,400 Bad Request,Known defect (xfail),test_validation.py::test_checkout_before_checkin
